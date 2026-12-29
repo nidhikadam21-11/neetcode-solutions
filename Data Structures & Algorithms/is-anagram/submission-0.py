@@ -1,0 +1,14 @@
+class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
+        #using hashmap 2 hashmap created
+        if len(s)!=len(t):
+            return False
+        dicS={}
+        dicT={}
+        for i in range(len(s)):
+            dicS[s[i]]= 1 + dicS.get(s[i],0)
+            dicT[t[i]]= 1 + dicT.get(t[i],0)
+            for i in dicS:
+                if dicS[i]!=dicT.get(i,0):
+                    return False
+        return True        
